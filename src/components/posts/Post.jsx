@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import useApi from "../../customeHooks/useApi";
-import "./posts.css";
+import "./post.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import { useNavigate } from "react-router-dom";
 import Shimmer from "../Shimmer/Shimmer";
@@ -18,9 +18,6 @@ const Post = () => {
         const res = await Api("https://backend-r2uw.onrender.com/trips", "get",);
         const filRes = res.filter((trip) => {
             return trip.days != 0 
-        })
-        const ress = filRes.filter((trip)=>{
-            console.log(trip.user);
         })
         const timer = setTimeout(() => {
             setLoading(false);
