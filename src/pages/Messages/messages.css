@@ -1,0 +1,238 @@
+.message-page {
+    display: flex;
+    height: calc(100vh - 40px);
+    max-width: 1100px;
+    margin: 20px auto;
+    background: var(--voyara-bg, #fff);
+    border-radius: var(--voyara-radius-lg, 20px);
+    overflow: hidden;
+    box-shadow: var(--voyara-shadow-md);
+}
+
+/* LEFT SIDE */
+
+.friends-list {
+    width: 32%;
+    min-width: 260px;
+    border-right: 1px solid var(--voyara-border, #eee);
+    overflow-y: auto;
+    background: #fff;
+}
+
+.friends-list h3 {
+    padding: 20px;
+    border-bottom: 1px solid var(--voyara-border, #eee);
+    font-size: 20px;
+}
+
+.friend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.friend:hover {
+    background: var(--voyara-bg-soft, #f7f7f7);
+}
+
+.friend.active {
+    background: var(--voyara-gradient-soft);
+}
+
+.friend img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.friend h5 {
+    font-size: 16px;
+    color: var(--voyara-text);
+}
+
+.friend small {
+    color: var(--voyara-success, #2bb673);
+}
+
+/* RIGHT SIDE */
+
+.chat-section {
+    width: 68%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Header */
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--voyara-border, #eee);
+}
+
+.chat-back-btn {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    color: var(--voyara-text);
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-header img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat-header h4 {
+    font-size: 16px;
+}
+
+/* Chat body */
+
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--voyara-bg-page, #f5f5f5);
+}
+
+/* My message */
+
+.my-message {
+    align-self: flex-end;
+    background: var(--voyara-gradient, linear-gradient(90deg, #4f6df5 0%, #9333ea 100%));
+    color: white;
+    padding: 10px 16px;
+    border-radius: 18px 18px 4px 18px;
+    max-width: 70%;
+    word-break: break-word;
+}
+
+/* Friend message */
+
+.friend-message {
+    align-self: flex-start;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 18px 18px 18px 4px;
+    max-width: 70%;
+    word-break: break-word;
+    box-shadow: var(--voyara-shadow-sm);
+}
+
+/* Footer */
+
+.chat-footer {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border-top: 1px solid var(--voyara-border, #eee);
+}
+
+.chat-footer input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--voyara-border, #ddd);
+    border-radius: 30px;
+    padding: 12px 18px;
+    outline: none;
+    font-size: 15px;
+}
+
+.chat-footer input:focus {
+    border-color: var(--voyara-primary, #6d5cf0);
+}
+
+.chat-footer button {
+    border: none;
+    background: var(--voyara-gradient, linear-gradient(90deg, #4f6df5 0%, #9333ea 100%));
+    color: white;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0;
+}
+
+.chat-footer button:hover {
+    opacity: 0.9;
+}
+
+/* No chat selected */
+
+.select-user {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    font-size: 18px;
+    color: var(--voyara-text-muted, #999);
+}
+
+/* Mobile: single-pane view, toggled by .chat-open */
+
+@media (max-width: 780px) {
+    .message-page {
+        height: calc(100vh - var(--voyara-mobile-nav-height, 78px) - 24px);
+        margin: 12px 10px;
+        border-radius: var(--voyara-radius-md, 12px);
+    }
+
+    .friends-list {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .chat-section {
+        width: 100%;
+    }
+
+    .friend h5 {
+        font-size: 15px;
+    }
+
+    .chat-header h4 {
+        font-size: 17px;
+    }
+
+    .my-message,
+    .friend-message {
+        max-width: 85%;
+    }
+
+    .chat-back-btn {
+        display: flex;
+    }
+
+    /* Default: show list, hide chat pane */
+    .chat-section {
+        display: none;
+    }
+
+    /* When a friend is selected: show chat pane, hide list */
+    .message-page.chat-open .friends-list {
+        display: none;
+    }
+
+    .message-page.chat-open .chat-section {
+        display: flex;
+    }
+}

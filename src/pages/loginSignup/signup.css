@@ -1,0 +1,228 @@
+.voyara-login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f6f6;
+    padding: 24px;
+}
+
+.voyara-login-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 48px 44px;
+    box-shadow: 0 4px 40px rgba(79, 70, 229, 0.08);
+}
+
+.voyara-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.voyara-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--voyara-text);
+}
+
+.voyara-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--voyara-text);
+    margin-bottom: 6px;
+}
+
+.voyara-subtitle {
+    text-align: center;
+    color: var(--voyara-text-muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.voyara-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--voyara-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.voyara-input-group:focus-within {
+    border-color: var(--voyara-primary);
+}
+
+.voyara-input-icon {
+    color: var(--voyara-text-muted);
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.voyara-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: var(--voyara-text);
+    background: transparent;
+}
+
+.voyara-input::placeholder {
+    color: var(--voyara-text-faint);
+}
+
+.voyara-eye-icon {
+    color: var(--voyara-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.voyara-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.voyara-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--voyara-text);
+    cursor: pointer;
+}
+
+.voyara-remember input {
+    accent-color: var(--voyara-primary);
+    width: 16px;
+    height: 16px;
+}
+
+.voyara-forgot {
+    color: var(--voyara-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.voyara-forgot:hover {
+    text-decoration: underline;
+}
+
+.voyara-login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--voyara-gradient);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.voyara-login-btn:hover {
+    opacity: 0.92;
+}
+
+.voyara-signup-btn {
+    margin-top: 8px;
+}
+
+.voyara-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--voyara-text-faint);
+    font-size: 13px;
+    margin: 22px 0;
+}
+
+.voyara-divider::before,
+.voyara-divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--voyara-border);
+}
+
+.voyara-divider span {
+    padding: 0 14px;
+}
+
+.voyara-google-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1.5px solid var(--voyara-border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--voyara-text);
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.voyara-google-btn:hover {
+    background: #f9f9fb;
+}
+
+.voyara-signup-text {
+    text-align: center;
+    margin-top: 26px;
+    color: #6b6a78;
+    font-size: 14px;
+}
+
+.voyara-signup-link {
+    color: var(--voyara-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.voyara-signup-link:hover {
+    text-decoration: underline;
+}
+.voyara-error{
+    display:block;
+    margin:-8px 0 14px 4px;
+    color:var(--voyara-danger);
+    font-size:13px;
+    font-weight:500;
+}
+
+.voyara-success{
+    display:block;
+    margin:-8px 0 14px 4px;
+    color:var(--voyara-success);
+    font-size:13px;
+    font-weight:500;
+}
+@media (max-width: 480px) {
+    .voyara-login-container {
+        padding: 16px;
+    }
+
+    .voyara-login-card {
+        padding: 32px 22px;
+        border-radius: 16px;
+    }
+
+    .voyara-title {
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,34 @@
+.loader-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:var(--voyara-bg-page, #f8f9fa);
+}
+
+.loader{
+    width:52px;
+    height:52px;
+    border:5px solid var(--voyara-border, #e5e7eb);
+    border-top:5px solid var(--voyara-primary, #6d5cf0);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+.loader-text{
+    margin-top:18px;
+    font-size:15px;
+    font-weight:500;
+    color:var(--voyara-text-muted, #666);
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}

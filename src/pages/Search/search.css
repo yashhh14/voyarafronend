@@ -1,0 +1,87 @@
+.search-page {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: var(--voyara-radius-lg, 15px);
+    border: 1.5px solid var(--voyara-border, #ddd);
+    margin-bottom: 20px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-box:focus {
+    border-color: var(--voyara-primary);
+}
+
+.search-page h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--voyara-text-muted);
+    margin: 18px 4px 8px;
+}
+
+.user-card,
+.trip-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 12px;
+    border-radius: var(--voyara-radius-md, 15px);
+    transition: background 0.2s ease;
+    cursor: pointer;
+}
+
+.user-card:hover,
+.trip-card:hover {
+    background: var(--voyara-bg-soft, #f5f5f5);
+}
+
+.user-card img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.user-card span {
+    font-weight: 600;
+    color: var(--voyara-text);
+}
+
+.trip-card img {
+    width: 92px;
+    height: 66px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.trip-card h5 {
+    font-size: 15px;
+    color: var(--voyara-text);
+}
+
+.trip-card small {
+    color: var(--voyara-text-muted);
+}
+
+.trip-card p {
+    font-size: 13px;
+    color: var(--voyara-text-muted);
+    margin-top: 2px;
+}
+
+@media (min-width: 601px) {
+    .search-page {
+        padding: 32px 24px 50px;
+    }
+}
