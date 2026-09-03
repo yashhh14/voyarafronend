@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import useApi from "../customeHooks/useApi";
+import Shimmer from "./Shimmer/Shimmer";
 
 const AddDay = () => {
     const { apiData, Api } = useApi()
@@ -14,6 +15,7 @@ const AddDay = () => {
         food: "",
         images: []
     });
+    const [loading, setLoading] = useState(false);
     function handleChange(e) {
         setDay({ ...day, [e.target.name]: e.target.value });
     }
@@ -21,19 +23,28 @@ const AddDay = () => {
         setDay({ ...day, images: [...e.target.files] });
     }
     async function handleSubmit() {
+    try {
+        setLoading(true);
         const formData = new FormData();
         formData.append("location", day.location);
         formData.append("hotel", day.hotel);
         formData.append("caption", day.caption);
         formData.append("expenses", day.expenses);
+        formData.append("food", day.food);
         day.images.forEach(image => {
             formData.append("images", image);
         });
-        const res = await Api(`https://backend-r2uw.onrender.com/trip/${tripId}/addDay`, "patch", formData);
-        navigate('/myTrips')
+        const res = await Api(`https://backend-r2uw.onrender.com/trip/${tripId}/addDay`,"patch",formData);
+        navigate("/myTrips");
+    } catch (error) {
+        console.error(error);
+    } finally {
+        setLoading(false);
     }
+}
     return (
         <div className="container py-5">
+            {loading && <Shimmer />}
             <div className="row justify-content-center">
                 <div className="col-lg-8">
                     <div className="card shadow border-0 rounded-4">
