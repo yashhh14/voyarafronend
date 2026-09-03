@@ -4,7 +4,7 @@ import { jwtDecode } from "jwt-decode";
 import useApi from "../../customeHooks/useApi";
 import { FaTimes } from "react-icons/fa";
 import './createPost.css'
-import Shimmer from "../../components/Shimmer/Shimmer";
+import Loader from "../../components/Loader/Loader";
 
 const CreatePost = () => {
   const navigate = useNavigate()
@@ -50,7 +50,7 @@ const CreatePost = () => {
   }
   return (
     <>
-    {loading && <Shimmer />}
+    {loading && <Loader />}
       <div className="container py-5">
         <div className="row justify-content-center">
           <div className="col-lg-7">
