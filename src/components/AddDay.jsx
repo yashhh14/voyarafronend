@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import useApi from "../customeHooks/useApi";
-import Shimmer from "./Shimmer/Shimmer";
+import Loader from "./Loader/Loader";
 
 const AddDay = () => {
     const { apiData, Api } = useApi()
@@ -44,7 +44,7 @@ const AddDay = () => {
 }
     return (
         <div className="container py-5">
-            {loading && <Shimmer />}
+            {loading && <Loader />}
             <div className="row justify-content-center">
                 <div className="col-lg-8">
                     <div className="card shadow border-0 rounded-4">

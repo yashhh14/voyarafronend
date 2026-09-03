@@ -3,7 +3,7 @@ import useApi from '../../customeHooks/useApi'
 import './myTrips.css'
 import { FaPlus } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom'
-import Shimmer from '../../components/Shimmer/Shimmer';
+import Loader from '../../components/Loader/Loader';
 
 const MyTrips = () => {
   const token = localStorage.getItem("token");
@@ -37,7 +37,7 @@ const MyTrips = () => {
   return (
     <>
       {loading ? (
-        <Shimmer />
+        <Loader />
       ) :
         (<div className="container py-4">
           {myTrips.length === 0 && (
